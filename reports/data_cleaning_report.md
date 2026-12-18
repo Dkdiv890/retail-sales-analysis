@@ -58,7 +58,7 @@ A full-table audit across all 13 columns identified exactly **17 duplicate rows*
   1. **Analytical Assumption, Not Absolute Fact:** Because the dataset lacks unique transaction keys (`Order ID`) and temporal stamps (`Order Date`, `Time`), genuine repeated purchases cannot be ruled out conclusively. Removing all 17 exact duplicate rows is therefore NOT presented as definitively correct or universally industry-standard, but rather as an explicit analytical assumption.
   2. **Conservative Double-Counting Prevention:** Deduplication was chosen as a conservative baseline to guard against potential technical re-entries or batch ingestion repeats (as evidenced by consecutive identical pairs like rows 3405 and 3406).
   3. **Materiality & Sensitivity:** As shown in the comparison table above, removing these 17 rows changes total revenue by only 0.0438% and overall margin by -0.0013 percentage points. Consequently, whether an analyst chooses to retain all 9,994 rows or deduplicate to 9,977 rows, the commercial findings, category dynamics, and strategic takeaways remain virtually identical.
-  4. **Preservation of Raw Baseline:** The original 9,994-row raw dataset is preserved unchanged at `data/raw/SampleSuperstore.csv` and root `SampleSuperstore.csv` to ensure complete auditability, reproducibility, and flexibility for alternative modeling assumptions.
+  4. **Preservation of Raw Baseline:** The original 9,994-row raw dataset is preserved unchanged at `data/raw/SampleSuperstore.csv` to ensure complete auditability, reproducibility, and flexibility for alternative modeling assumptions.
 
 ---
 

@@ -1,17 +1,12 @@
 import os
-import shutil
 import pandas as pd
 import numpy as np
 
 def run_cleaning():
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    raw_path = os.path.join(base_dir, "SampleSuperstore.csv")
-    raw_archive_path = os.path.join(base_dir, "data", "raw", "SampleSuperstore.csv")
+    raw_path = os.path.join(base_dir, "data", "raw", "SampleSuperstore.csv")
     cleaned_path = os.path.join(base_dir, "data", "cleaned", "Superstore_Cleaned.csv")
     report_path = os.path.join(base_dir, "reports", "data_cleaning_report.md")
-
-    if not os.path.exists(raw_archive_path) and os.path.exists(raw_path):
-        shutil.copyfile(raw_path, raw_archive_path)
 
     df_raw = pd.read_csv(raw_path)
     initial_rows, initial_cols = df_raw.shape
@@ -118,7 +113,7 @@ def run_cleaning():
         f.write("  1. **Analytical Assumption, Not Absolute Fact:** Because the dataset lacks unique transaction keys (`Order ID`) and temporal stamps (`Order Date`, `Time`), genuine repeated purchases cannot be ruled out conclusively. Removing all 17 exact duplicate rows is therefore NOT presented as definitively correct or universally industry-standard, but rather as an explicit analytical assumption.\n")
         f.write("  2. **Conservative Double-Counting Prevention:** Deduplication was chosen as a conservative baseline to guard against potential technical re-entries or batch ingestion repeats (as evidenced by consecutive identical pairs like rows 3405 and 3406).\n")
         f.write("  3. **Materiality & Sensitivity:** As shown in the comparison table above, removing these 17 rows changes total revenue by only 0.0438% and overall margin by -0.0013 percentage points. Consequently, whether an analyst chooses to retain all 9,994 rows or deduplicate to 9,977 rows, the commercial findings, category dynamics, and strategic takeaways remain virtually identical.\n")
-        f.write("  4. **Preservation of Raw Baseline:** The original 9,994-row raw dataset is preserved unchanged at `data/raw/SampleSuperstore.csv` and root `SampleSuperstore.csv` to ensure complete auditability, reproducibility, and flexibility for alternative modeling assumptions.\n\n")
+        f.write("  4. **Preservation of Raw Baseline:** The original 9,994-row raw dataset is preserved unchanged at `data/raw/SampleSuperstore.csv` to ensure complete auditability, reproducibility, and flexibility for alternative modeling assumptions.\n\n")
         f.write("---\n\n")
 
         f.write("## 3. Missing Value Audit\n")

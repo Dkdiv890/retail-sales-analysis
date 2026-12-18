@@ -39,7 +39,6 @@ EDA final/
 │   │   ├── regional_summary.csv           # Regional & State KPIs for Excel
 │   │   ├── segment_summary.csv            # Customer Segment KPIs for Excel
 │   │   └── discount_tier_summary.csv      # Discount Band KPIs for Excel
-│   └── retail_sales.db                    # SQLite database with indexed tables
 ├── notebooks/
 │   └── retail_sales_analysis.ipynb        # Complete narrative notebook (cleaning, SQL, EDA)
 ├── src/
@@ -60,13 +59,9 @@ EDA final/
 │   └── 06_segment_and_ship_mode.png       # Customer Segment and Ship Mode distributions
 ├── reports/
 │   ├── data_cleaning_report.md            # Cleaning audit, duplicate rationale, and limits
-│   ├── business_findings_report.md        # 5 calculated findings and strategic recommendations
-│   └── interview_prep.md                  # Comprehensive interview Q&A and technical guide
+│   └── business_findings_report.md        # 5 calculated findings and strategic recommendations
 ├── powerbi/
-│   ├── data_model_instructions.md         # Ingestion, data types, and modeling guide
-│   ├── dax_measures.dax                   # Verified DAX measures matching SQL/Python parity
-│   ├── dashboard_visual_specifications.md # Canvas layout, visual coordinates, and colors
-│   └── build_guide.md                     # 15-minute tutorial for Power BI Desktop
+│   └── dax_measures.dax                   # Verified DAX measures matching SQL/Python parity
 ├── README.md                              # Project documentation
 └── requirements.txt                       # Project dependencies
 ```
@@ -165,7 +160,5 @@ jupyter notebook notebooks/retail_sales_analysis.ipynb
 Power BI Desktop is a Windows-native application. To ensure full reproducibility in non-Windows or headless environments, this repository provides:
 - Cleaned dataset: `data/cleaned/Superstore_Cleaned.csv`
 - Production DAX measures: `powerbi/dax_measures.dax`
-- Layout and card visual specifications: `powerbi/dashboard_visual_specifications.md`
-- 15-minute assembly tutorial: `powerbi/build_guide.md`
 
-To build the dashboard, launch Power BI Desktop on Windows, load `Superstore_Cleaned.csv`, paste the measures from `dax_measures.dax`, and follow the steps in `build_guide.md`.
+To build the dashboard, launch Power BI Desktop on Windows, load `Superstore_Cleaned.csv`, and add the measures from `dax_measures.dax`.

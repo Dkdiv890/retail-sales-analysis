@@ -19,3 +19,4 @@ __pycache__/
 *.log
 *.tmp
 reports/interview_prep.md
+data/retail_sales.db
