@@ -1,14 +1,7 @@
--- ==============================================================================
--- sql/analysis_queries.sql
--- Comprehensive SQL Analytical Queries for Retail Sales Analysis
--- Database: SQLite 3 | Table: superstore_sales (9,977 transaction rows)
--- ==============================================================================
+-- Retail sales analysis queries (SQLite 3, table: superstore_sales)
 
 -- ------------------------------------------------------------------------------
 -- QUERY 1: Executive KPI Summary
--- Business Question: What are the overall sales, total profit, total quantity sold,
--- transaction-row count, and overall profit margin across the entire dataset?
--- Concepts: COUNT, SUM, AVG, ROUND, Arithmetic Expressions
 -- ------------------------------------------------------------------------------
 SELECT 
     COUNT(*) AS total_transaction_rows,
@@ -23,9 +16,6 @@ FROM superstore_sales;
 
 -- ------------------------------------------------------------------------------
 -- QUERY 2: Category-Level Sales and Profitability
--- Business Question: How do the broad product categories compare in terms of 
--- sales volume, net profit, and profit margin?
--- Concepts: GROUP BY, SUM, ROUND, ORDER BY
 -- ------------------------------------------------------------------------------
 SELECT 
     category,
@@ -39,10 +29,7 @@ ORDER BY total_profit DESC;
 
 
 -- ------------------------------------------------------------------------------
--- QUERY 3: Comprehensive Sub-Category Profitability Rankings
--- Business Question: Which sub-categories generate the highest profit, and which
--- ones produce low or negative margins?
--- Concepts: GROUP BY, Aggregate Functions, ORDER BY
+-- QUERY 3: Sub-Category Profitability Rankings
 -- ------------------------------------------------------------------------------
 SELECT 
     category,
@@ -58,9 +45,7 @@ ORDER BY total_profit DESC;
 
 
 -- ------------------------------------------------------------------------------
--- QUERY 4: Sub-Categories with Net Aggregate Losses
--- Business Question: Which sub-categories fail to generate positive net profit overall?
--- Concepts: GROUP BY, HAVING, Filtering on Aggregates
+-- QUERY 4: Sub-Categories with Net Losses
 -- ------------------------------------------------------------------------------
 SELECT 
     category,
@@ -77,10 +62,7 @@ ORDER BY total_net_loss ASC;
 
 
 -- ------------------------------------------------------------------------------
--- QUERY 5: Regional Sales, Profit, and Margin Distribution
--- Business Question: What is the geographic distribution of sales and profit across 
--- the four major operational regions?
--- Concepts: GROUP BY, SUM, Percentage Calculations
+-- QUERY 5: Regional Sales, Profit, and Margin
 -- ------------------------------------------------------------------------------
 SELECT 
     region,
@@ -95,10 +77,7 @@ ORDER BY total_profit DESC;
 
 
 -- ------------------------------------------------------------------------------
--- QUERY 6: State-Level Profitability Extremes (Top 5 and Bottom 5 States)
--- Business Question: Which states generate the highest total profits, and which
--- states incur the heaviest net losses?
--- Concepts: Common Table Expressions (CTEs), Subqueries, UNION ALL, ORDER BY
+-- QUERY 6: Top 5 and Bottom 5 States by Profit
 -- ------------------------------------------------------------------------------
 WITH state_profitability AS (
     SELECT 
@@ -131,9 +110,6 @@ SELECT * FROM bottom_5_states;
 
 -- ------------------------------------------------------------------------------
 -- QUERY 7: Customer Segment Contribution
--- Business Question: How do Customer Segments (Consumer, Corporate, Home Office)
--- contribute to overall sales and profit volume?
--- Concepts: GROUP BY, Aggregate Ratios, Percentage Contribution
 -- ------------------------------------------------------------------------------
 SELECT 
     segment,
@@ -150,9 +126,7 @@ ORDER BY total_sales DESC;
 
 
 -- ------------------------------------------------------------------------------
--- QUERY 8: Shipping Mode Operational Comparison
--- Business Question: Does shipping mode correlate with transaction value or profit margin?
--- Concepts: GROUP BY, Multiple Aggregations, ORDER BY
+-- QUERY 8: Shipping Mode Comparison
 -- ------------------------------------------------------------------------------
 SELECT 
     ship_mode,
@@ -168,10 +142,7 @@ ORDER BY transaction_count DESC;
 
 
 -- ------------------------------------------------------------------------------
--- QUERY 9: Empirical Discount Band Analysis
--- Business Question: How are varying discount tiers associated with transaction 
--- profitability and profit margins?
--- Concepts: CASE WHEN, Conditional Aggregation, GROUP BY
+-- QUERY 9: Discount Tier Analysis
 -- ------------------------------------------------------------------------------
 SELECT 
     CASE 
@@ -191,10 +162,7 @@ ORDER BY MIN(discount) ASC;
 
 
 -- ------------------------------------------------------------------------------
--- QUERY 10: Loss-Making Transactions Breakdown by Category
--- Business Question: What is the magnitude of loss-making transactions across 
--- categories, and what average discount was applied to those unprofitable transactions?
--- Concepts: WHERE (Conditional Filtering), COUNT, SUM, AVG
+-- QUERY 10: Loss-Making Transactions by Category
 -- ------------------------------------------------------------------------------
 SELECT 
     category,
@@ -210,10 +178,7 @@ ORDER BY total_loss_amount ASC;
 
 
 -- ------------------------------------------------------------------------------
--- QUERY 11: Sub-Category Sales Rank within Category (Window Function)
--- Business Question: What is the relative sales rank of each sub-category within
--- its parent category?
--- Concepts: Window Functions, DENSE_RANK() OVER (PARTITION BY ... ORDER BY ...)
+-- QUERY 11: Sub-Category Sales Rank within Category
 -- ------------------------------------------------------------------------------
 WITH subcategory_totals AS (
     SELECT 
@@ -240,9 +205,7 @@ ORDER BY category, sales_rank_within_category;
 
 
 -- ------------------------------------------------------------------------------
--- QUERY 12: Top Profitable State in Each Region (Window Function & CTE)
--- Business Question: What is the single most profitable state within each geographic region?
--- Concepts: Common Table Expressions (CTEs), ROW_NUMBER() OVER (PARTITION BY ...), Subquery Filter
+-- QUERY 12: Top Profitable State in Each Region
 -- ------------------------------------------------------------------------------
 WITH state_regional_profit AS (
     SELECT 
@@ -272,10 +235,7 @@ ORDER BY total_profit DESC;
 
 
 -- ------------------------------------------------------------------------------
--- QUERY 13: Cumulative Sub-Category Sales Contribution (Pareto Analysis)
--- Business Question: What is the cumulative sales contribution across all sub-categories,
--- and which sub-categories account for the bulk of revenue?
--- Concepts: Window Functions, Running Total SUM() OVER (), Cumulative Percentage
+-- QUERY 13: Cumulative Sub-Category Sales (Pareto)
 -- ------------------------------------------------------------------------------
 WITH subcat_sales AS (
     SELECT 
@@ -305,10 +265,7 @@ ORDER BY total_sales DESC;
 
 
 -- ------------------------------------------------------------------------------
--- QUERY 14: Relational Dimension JOIN Analysis
--- Business Question: Joining a derived regional summary dimension against category 
--- metrics to inspect category profit contribution across regions.
--- Concepts: JOIN, Subqueries, Aliasing, Multi-level Aggregation
+-- QUERY 14: Regional Category Sales Share
 -- ------------------------------------------------------------------------------
 SELECT 
     r.region,

@@ -1,7 +1,3 @@
--- sql/schema.sql
--- Relational Database Schema for Retail Sales Analytics
--- Target Database: SQLite 3
-
 DROP TABLE IF EXISTS superstore_sales;
 
 CREATE TABLE superstore_sales (
@@ -23,7 +19,6 @@ CREATE TABLE superstore_sales (
     discount_tier VARCHAR(30) NOT NULL
 );
 
--- Indexes for analytical query optimization
 CREATE INDEX idx_sales_category ON superstore_sales(category);
 CREATE INDEX idx_sales_sub_category ON superstore_sales(sub_category);
 CREATE INDEX idx_sales_region ON superstore_sales(region);

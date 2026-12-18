@@ -23,7 +23,7 @@ def generate_eda():
 
     df = pd.read_csv(cleaned_csv)
 
-    # 1. Generate Summary CSV Exports
+    # Summary CSV exports
     cat_summary = df.groupby("Category").agg(
         Transaction_Count=("Sales", "count"),
         Total_Sales=("Sales", "sum"),
@@ -86,8 +86,7 @@ def generate_eda():
     disc_summary["Avg_Profit_Per_Transaction"] = disc_summary["Avg_Profit_Per_Transaction"].round(2)
     disc_summary.to_csv(os.path.join(exports_dir, "discount_tier_summary.csv"), index=False)
 
-    # 2. Visualizations
-    # Chart 1: Category Sales and Profit Comparison
+    # Category sales vs profit
     fig, ax = plt.subplots(figsize=(8, 5))
     cat_plot = cat_summary.sort_values(by="Total_Sales", ascending=False)
     x = np.arange(len(cat_plot))
@@ -115,7 +114,7 @@ def generate_eda():
     plt.savefig(os.path.join(visuals_dir, "01_category_sales_profit.png"))
     plt.close()
 
-    # Chart 2: Sub-Category Profitability (Red = Net Loss)
+    # Sub-category profit
     subcat_sorted = subcat_summary.sort_values(by="Total_Profit", ascending=True)
     colors = ["#d62728" if p < 0 else "#1f77b4" for p in subcat_sorted["Total_Profit"]]
 
@@ -136,7 +135,7 @@ def generate_eda():
     plt.savefig(os.path.join(visuals_dir, "02_subcategory_profitability.png"))
     plt.close()
 
-    # Chart 3: Regional Sales, Profit, and Profit Margin %
+    # Regional sales, profit, and margin
     reg_sorted = reg_summary.sort_values(by="Total_Profit", ascending=False)
     fig, ax1 = plt.subplots(figsize=(8, 5))
     x = np.arange(len(reg_sorted))
@@ -167,7 +166,7 @@ def generate_eda():
     plt.savefig(os.path.join(visuals_dir, "03_regional_performance.png"))
     plt.close()
 
-    # Chart 4: Top 5 vs Bottom 5 States by Net Profit
+    # Top 5 vs bottom 5 states
     state_perf = df.groupby("State").agg(
         Total_Profit=("Profit", "sum"),
         Total_Sales=("Sales", "sum")
@@ -194,7 +193,7 @@ def generate_eda():
     plt.savefig(os.path.join(visuals_dir, "04_state_extremes.png"))
     plt.close()
 
-    # Chart 5: Discount Levels vs Profit Margin
+    # Discount vs profit margin
     disc_rate_summary = df.groupby("Discount").agg(
         Avg_Profit_Margin=("Profit_Margin", "mean"),
         Transaction_Count=("Sales", "count"),
@@ -219,7 +218,7 @@ def generate_eda():
     plt.savefig(os.path.join(visuals_dir, "05_discount_vs_profit_margin.png"))
     plt.close()
 
-    # Chart 6: Customer Segment and Shipping Mode Distributions
+    # Segment and ship mode
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
 
     seg_summary_sorted = seg_summary.sort_values(by="Total_Sales", ascending=False)

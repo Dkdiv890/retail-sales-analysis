@@ -1,9 +1,3 @@
-"""
-src/run_sql_queries.py
-Executes all SQL queries from sql/analysis_queries.sql against data/retail_sales.db,
-validates output rows, and writes a complete markdown report sql/query_results.md.
-"""
-
 import os
 import sqlite3
 import re
@@ -20,7 +14,6 @@ def run_queries():
     with open(sql_file, "r") as f:
         content = f.read()
 
-    # Split into query blocks based on header comments
     query_blocks = re.split(r"-- -{30,}\n-- QUERY ", content)
     
     results_md = ["# SQL Analytical Query Execution & Results Log\n\n"]
@@ -29,10 +22,9 @@ def run_queries():
 
     for i, block in enumerate(query_blocks[1:], 1):
         lines = block.strip().split("\n")
-        header_line = lines[0] # e.g. "1: Executive KPI Summary"
+        header_line = lines[0]
         query_title = f"Query {header_line}"
         
-        # Extract business question and concepts from comments
         business_question = ""
         concepts = ""
         sql_lines = []
@@ -51,7 +43,6 @@ def run_queries():
         if not raw_sql.endswith(";"):
             raw_sql += ";"
 
-        # Execute query
         try:
             df_result = pd.read_sql_query(raw_sql, conn)
             print(f"[OK] Executed Query {i}: {header_line} -> {len(df_result)} rows returned.")
@@ -66,7 +57,6 @@ def run_queries():
             results_md.append("### Actual Output:\n\n")
             results_md.append(df_result.to_markdown(index=False) + "\n\n")
             
-            # Brief interpretation
             results_md.append("### Key Analytical Takeaway:\n")
             if i == 1:
                 results_md.append(f"- Across {df_result['total_transaction_rows'].iloc[0]:,} transactions, the business generated **${df_result['total_sales'].iloc[0]:,.2f}** in total sales and **${df_result['total_profit'].iloc[0]:,.2f}** in net profit, yielding an overall profit margin of **{df_result['overall_profit_margin_pct'].iloc[0]}%** with an average transaction value of **${df_result['avg_sales_per_transaction'].iloc[0]:,.2f}**.\n\n")
