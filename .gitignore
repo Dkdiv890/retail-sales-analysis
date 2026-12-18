@@ -18,3 +18,4 @@ __pycache__/
 # Temporary files
 *.log
 *.tmp
+reports/interview_prep.md
